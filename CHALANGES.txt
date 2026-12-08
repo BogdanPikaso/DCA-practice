@@ -1,0 +1,2 @@
+- I face problems with sorting
+- Didn't understand the problem fully and implemented the wrong solution

@@ -1,0 +1,66 @@
+#Theme
+Array
+
+#Complexity
+Easy
+
+#Counter
+1
+
+#Problem
+You are given a 0-indexed string blocks of length n, where blocks[i] is either 'W' or 'B', representing the color of the ith block.
+The characters 'W' and 'B' denote the colors white and black, respectively.
+You are also given an integer k, which is the desired number of consecutive black blocks.
+In one operation, you can recolor a white block such that it becomes a black block.
+Return the minimum number of operations needed such that there is at least one occurrence of k consecutive black blocks.
+
+Example 1:
+Input: blocks = "WBBWWBBWBW", k = 7
+Output: 3
+
+#Intuition
+During the first loop we should count amount of 'W' in the first k elements.
+During the second loop we should decrement counter if element that is gone from the new array was 'W' and increment counter if new element is 'W'.
+After each iteration we should select the min element between counter and minCounter. Return minCounter.
+
+#Approach
+
+
+#Algorithm
+
+
+#Complexity
+-Time complexity
+O(n)
+
+-Space complexity
+Auxiliary Space
+O(n)
+
+Total Space
+
+
+#Code
+    static public int minimumRecolors(String blocks, int k) {
+        char[] arr = blocks.toCharArray();
+        int count = 0;
+        int minCount = 0;
+        char w = 'W';
+        for (int i = 0; i < k; i++) {
+            if (arr[i] == w) {
+                count++;
+            }
+        }
+        minCount = count;
+
+        for (int i = k; i < arr.length; i++) {
+            if (arr[i - k] == w) {
+                count--;
+            }
+            if (arr[i] == w) {
+                count++;
+            }
+            minCount = Math.min(count, minCount);
+        }
+        return minCount;
+    }

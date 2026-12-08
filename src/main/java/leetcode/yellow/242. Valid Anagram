@@ -1,0 +1,65 @@
+#Theme
+String
+
+#Complexity
+Easy
+
+#Counter
+1
+
+#Problem
+Given two strings s and t, return true if t is an anagram of s, and false otherwise.
+s and t consist of lowercase English letters.
+
+Example 1:
+Input: s = "anagram", t = "nagaram"
+Output: true
+
+Example 2:
+Input: s = "rat", t = "car"
+Output: false
+
+#Intuition
+
+
+#Approach
+
+
+#Algorithm
+1. If lengths of s and t are different - return false
+2. Init an int array of size 26 - counter for every lowercase letter
+3. Init a loop to iterate through both strings, increment counter for s.charAt(i) and decrement counter for t.charAt(i)
+4. Iterate through the counters array, if any counter is not 0 - return false
+5. Return true after loop
+
+#Complexity
+-Time complexity
+O(n)
+
+-Space complexity
+Auxiliary Space
+O(1)
+
+Total Space
+O(1)
+
+#Code
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if (s.length() != t.length()) {
+            return false;
+        }
+
+        int[] array = new int[26];
+        for (int i = 0; i < s.length(); i++) {
+            array[s.charAt(i) - 'a']++;
+            array[t.charAt(i) - 'a']--;
+        }
+        for (int count : array) {
+            if (count != 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

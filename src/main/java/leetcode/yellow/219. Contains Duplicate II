@@ -5,7 +5,7 @@ Arrays
 Easy
 
 #Counter
-2
+3
 
 #Problem
 Given an integer array nums and an integer k, return true if there are
@@ -26,10 +26,10 @@ Output: false
 
 
 #Algorithm
-1. Init set of integers
-2. Init a loop to iterate through the nums array, check if set contains current integer - return true
-3. After this condition add current element to the set
-4. Check if i (current loop index) is more or equal k, if yes - remove nums[i - k] element from the set
+1. Init set of integers - it keeps elements of the window of the last k elements
+2. Init a loop to iterate through the nums array
+3. Check if i (current loop index) is more than k, if yes - remove nums[i - k - 1] element from the set
+4. Try to add current element to the set, if it's already there (add returns false) - return true
 5. Return false after loop
 
 #Complexity
@@ -48,12 +48,11 @@ class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
         Set<Integer> set = new HashSet<>();
         for (int i = 0; i < nums.length; i++) {
-            if (set.contains(nums[i])) {
-                return true;
+            if (i > k) {
+                set.remove(nums[i - k - 1]);
             }
-            set.add(nums[i]);
-            if (i >= k) {
-                set.remove(nums[i - k]);
+            if (!set.add(nums[i])) {
+                return true;
             }
         }
         return false;
